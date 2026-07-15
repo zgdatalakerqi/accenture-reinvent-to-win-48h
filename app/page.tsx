@@ -166,6 +166,7 @@ export default function Home() {
   function changeLanguage(next: Lang) {
     if (prompt === tx(scenario.prompt, lang)) setPrompt(tx(scenario.prompt, next));
     setLang(next);
+    document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
   }
 
   function chooseScenario(key: ScenarioKey) {
