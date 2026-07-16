@@ -10,6 +10,15 @@ type Scenario = {
   label: Localized;
   eyebrow: Localized;
   prompt: Localized;
+  aiTags: Localized[];
+  nextQuestion: Localized;
+  executiveBet: Localized;
+  whyNow: Localized;
+  approvalAsk: Localized;
+  killCriteria: Localized;
+  sponsor: Localized;
+  twin: { question: Localized; answer: Localized }[];
+  redTeam: { challenge: Localized; response: Localized };
   signals: { title: Localized; detail: Localized; source: Localized }[];
   opportunities: { title: Localized; value: string; detail: Localized; confidence: Localized }[];
   roadmap: { phase: Localized; title: Localized; detail: Localized }[];
@@ -26,6 +35,20 @@ const scenarios: Record<ScenarioKey, Scenario> = {
       "A global retailer is facing margin pressure, excess inventory, localized stock-outs and inconsistent promotion performance. Build an agentic AI proof of value that can improve profitability without using client-confidential data.",
       "一家全球零售企业面临利润率压力、库存积压、局部缺货和促销表现不一致等问题。请在不使用客户机密数据的前提下，设计一个能够改善盈利能力的智能体AI价值验证方案。",
     ),
+    aiTags: [l("Margin", "利润率"), l("Inventory", "库存"), l("Promotion", "促销"), l("No client data", "无客户数据")],
+    nextQuestion: l("Which category and two markets have the largest markdown and stock-imbalance exposure?", "哪个品类和两个市场的降价损失与库存失衡最严重？"),
+    executiveBet: l("Fund a 30-day Margin Recovery Agent pilot for one category and two markets.", "批准一个品类、两个市场的30天利润恢复智能体试点。"),
+    whyNow: l("Margin pressure is immediate, while product, price and inventory signals are already sufficient for a synthetic-data proof.", "利润压力迫在眉睫，同时产品、价格和库存信号已足以支持合成数据验证。"),
+    approvalAsk: l("Approve a $120K proof sprint, nominate a commercial owner and agree the margin baseline.", "批准12万美元验证冲刺，指定业务负责人并确认利润基线。"),
+    killCriteria: l("Stop if the pilot cannot identify at least 1% addressable leakage with evidence by day 20.", "若第20天仍无法用证据识别至少1%的可改善损失，则停止试点。"),
+    sponsor: l("CFO + Chief Commercial Officer", "CFO＋首席商业官"),
+    twin: [
+      { question: l("What will the CFO challenge?", "CFO最可能质疑什么？"), answer: l("Whether the value is incremental or merely shifted across categories. Use a matched control group and measure realized gross-margin uplift, not recommendations generated.", "价值究竟是新增还是仅在品类间转移。应设置匹配对照组，并衡量实际毛利提升，而不是生成了多少条建议。") },
+      { question: l("Why is this different from analytics?", "它与传统分析有什么不同？"), answer: l("Analytics explains variance. The agent continuously connects signals, proposes a recovery action, cites evidence and routes the action to an accountable human for approval.", "传统分析解释差异；智能体持续连接信号、提出恢复行动、引用证据，并将行动路由给有问责权的人审批。") },
+      { question: l("Where should we start Monday?", "下周一从哪里开始？"), answer: l("Select one high-markdown category, appoint its commercial owner, freeze the baseline and load four synthetic data products: item, inventory, offer and sales.", "选择一个高降价品类，指定业务负责人，冻结价值基线，并加载商品、库存、促销和销售四个合成数据产品。") },
+      { question: l("What could make this fail?", "什么会导致方案失败？"), answer: l("Unclear decision rights and inconsistent promotion definitions. Resolve both before connecting any production data.", "决策权不清以及促销定义不一致。必须在连接任何生产数据前解决这两个问题。") },
+    ],
+    redTeam: { challenge: l("The apparent margin opportunity may be seasonal mix, not recoverable leakage.", "表面上的利润机会可能来自季节性组合，而非可恢复损失。"), response: l("Use a matched-category counterfactual and require evidence at SKU-market-week grain before funding scale.", "采用匹配品类反事实，并要求在SKU－市场－周粒度形成证据后才批准扩展。") },
     signals: [
       { title: l("Margin pressure is measurable", "利润压力可以量化"), detail: l("Promotion leakage and markdown exposure are the fastest testable value pools.", "促销泄漏和降价损失是最适合快速验证的价值池。"), source: l("Public disclosures + synthetic P&L", "公开披露信息＋合成损益数据") },
       { title: l("Inventory decisions are fragmented", "库存决策相互割裂"), detail: l("Demand, stock and promotion decisions run at different cadences and grains.", "需求、库存和促销决策采用不同的周期和数据粒度。"), source: l("Synthetic operating model benchmark", "合成运营模型基准") },
@@ -49,6 +72,20 @@ const scenarios: Record<ScenarioKey, Scenario> = {
       "A multi-site manufacturer wants to reduce unplanned downtime and quality losses, but operational data is fragmented across plants. Build an agentic AI proof of value with a scalable human-led operating model.",
       "一家多工厂制造企业希望降低非计划停机和质量损失，但运营数据分散在不同工厂。请设计一个可扩展、由人主导的智能体AI价值验证方案。",
     ),
+    aiTags: [l("Downtime", "停机"), l("Quality", "质量"), l("Multi-site", "多工厂"), l("Human-led", "人工主导")],
+    nextQuestion: l("Which asset family has the highest combined downtime cost and repeat-failure rate?", "哪类设备的停机成本与重复故障率组合最高？"),
+    executiveBet: l("Launch a 30-day Reliability Orchestrator proof on one critical asset family.", "针对一类关键设备启动30天可靠性编排智能体验证。"),
+    whyNow: l("Maintenance evidence exists but expert reasoning is trapped in people and disconnected logs.", "维修证据已经存在，但专家推理仍沉淀在个人经验和割裂日志中。"),
+    approvalAsk: l("Approve one plant, one asset family and protected time from a reliability engineer.", "批准一个工厂、一类设备，并保障可靠性工程师的投入时间。"),
+    killCriteria: l("Stop if the agent cannot reproduce three known root-cause decisions with traceable evidence.", "若智能体无法用可追溯证据复现三个已知根因决策，则停止试点。"),
+    sponsor: l("COO + VP Manufacturing", "COO＋制造副总裁"),
+    twin: [
+      { question: l("What will the COO challenge?", "COO最可能质疑什么？"), answer: l("Whether recommendations will change uptime or just add another dashboard. Measure avoided downtime hours and action acceptance by supervisors.", "建议究竟能改善开机率，还是只增加一个看板。应衡量避免的停机小时和主管行动采纳率。") },
+      { question: l("Why is this different from predictive maintenance?", "它与预测性维护有什么不同？"), answer: l("Prediction flags risk. The orchestrator assembles sensor, work-order and expert context, proposes a governed action and captures the decision rationale for reuse.", "预测模型标记风险；编排智能体整合传感器、工单和专家上下文，提出受控行动，并沉淀决策理由供复用。") },
+      { question: l("Where should we start Monday?", "下周一从哪里开始？"), answer: l("Pick a bottleneck asset family, replay ten historical failures and ask two senior engineers to score the evidence and recommendations.", "选择瓶颈设备，回放十次历史故障，并请两名资深工程师对证据和建议评分。") },
+      { question: l("What could make this fail?", "什么会导致方案失败？"), answer: l("Inconsistent failure codes and no owner for acting on recommendations. Fix the operating model before scaling models.", "故障编码不一致，且没有建议执行负责人。应先修复运营模式，再扩展模型。") },
+    ],
+    redTeam: { challenge: l("Historical maintenance data may encode local habits rather than true root causes.", "历史维修数据可能记录的是本地习惯，而非真实根因。"), response: l("Separate observed events from engineer judgments and require cross-plant expert review for reusable patterns.", "区分观测事件与工程师判断，并要求跨工厂专家审阅可复用模式。") },
     signals: [
       { title: l("Downtime hides across systems", "停机原因分散在多个系统"), detail: l("Maintenance logs, sensor events and work orders lack shared context.", "维修日志、传感器事件和工单缺少统一业务上下文。"), source: l("Synthetic asset and work-order data", "合成设备与工单数据") },
       { title: l("Expert knowledge is hard to scale", "专家知识难以规模化"), detail: l("Root-cause decisions depend on a small number of experienced engineers.", "根因分析依赖少数经验丰富的工程师。"), source: l("Public operating model benchmark", "公开运营模型基准") },
@@ -72,6 +109,20 @@ const scenarios: Record<ScenarioKey, Scenario> = {
       "A financial institution needs to improve customer-service productivity while maintaining regulatory, privacy and conduct controls. Build a responsible agentic AI proof of value using public and synthetic data.",
       "一家金融机构需要在满足监管、隐私和行为控制要求的同时提升客户服务生产力。请使用公开与合成数据设计负责任的智能体AI价值验证方案。",
     ),
+    aiTags: [l("Service", "客户服务"), l("Productivity", "生产力"), l("Privacy", "隐私"), l("Conduct", "行为合规")],
+    nextQuestion: l("Which service journey has high handling time, stable policy and low conduct risk?", "哪条服务旅程同时具备高处理时长、稳定政策和较低行为风险？"),
+    executiveBet: l("Prove a human-reviewed Service Resolution Agent on one low-risk journey.", "在一条低风险服务旅程上验证人工复核的服务解决智能体。"),
+    whyNow: l("Employees lose time assembling context, while policy evidence and approval boundaries can be made explicit.", "员工大量时间耗费在拼接上下文，而政策证据和审批边界可以被显式化。"),
+    approvalAsk: l("Approve one journey, synthetic cases, compliance review and a named service owner.", "批准一条旅程、合成案例、合规审阅以及明确的服务负责人。"),
+    killCriteria: l("Stop if policy citation accuracy is below 95% or reviewers cannot explain every recommendation.", "若政策引用准确率低于95%，或审阅人无法解释每条建议，则停止试点。"),
+    sponsor: l("COO + Chief Risk Officer", "COO＋首席风险官"),
+    twin: [
+      { question: l("What will Risk challenge?", "风险管理最可能质疑什么？"), answer: l("Whether speed gains weaken conduct controls. Make policy citations, confidence, reviewer identity and exceptions mandatory evidence for every case.", "效率提升是否削弱行为控制。应将政策引用、置信度、审阅人身份和例外记录设为每个案例的强制证据。") },
+      { question: l("Why is this different from a chatbot?", "它与聊天机器人有什么不同？"), answer: l("A chatbot answers. The resolution agent assembles case context, checks policy, proposes an action, records evidence and stops at an explicit approval boundary.", "聊天机器人负责回答；解决智能体拼接案例上下文、核验政策、提出行动、记录证据，并在明确审批边界前停止。") },
+      { question: l("Where should we start Monday?", "下周一从哪里开始？"), answer: l("Choose a low-risk, high-volume inquiry, create 50 synthetic cases and have service and compliance reviewers score every recommendation.", "选择低风险、高频咨询，创建50个合成案例，并由服务与合规审阅人逐条评分。") },
+      { question: l("What could make this fail?", "什么会导致方案失败？"), answer: l("Policies without effective dates or ownership. No agent should act on content that lacks provenance and an accountable owner.", "政策缺少生效日期或负责人。任何缺乏来源与问责人的内容都不应被智能体用于行动。") },
+    ],
+    redTeam: { challenge: l("Productivity gains may come from shifting review effort downstream, increasing hidden risk cost.", "生产力提升可能只是把审阅工作后移，从而增加隐性风险成本。"), response: l("Measure end-to-end resolution time together with exception rate, rework and control breaches.", "同时衡量端到端解决时长、例外率、返工率和控制违规。") },
     signals: [
       { title: l("Service work is context-heavy", "服务工作高度依赖上下文"), detail: l("Employees spend time finding policy, product and interaction context.", "员工需要花费大量时间寻找政策、产品和交互信息。"), source: l("Synthetic service journey data", "合成服务旅程数据") },
       { title: l("Control evidence is fragmented", "控制证据相互割裂"), detail: l("Policy checks and decision rationales are not captured consistently.", "政策检查和决策理由没有得到一致记录。"), source: l("Public regulatory patterns", "公开监管模式") },
@@ -94,26 +145,35 @@ const copy = {
   subtitle: l("Agentic AI Client Value Factory", "智能体AI客户价值工厂"),
   prototype: l("GitHub-ready prototype", "GitHub就绪原型"),
   how: l("How it works", "工作原理"),
-  heroTag: l("FROM CLIENT SIGNAL TO PROOF OF VALUE", "从客户信号到价值验证"),
-  heroA: l("Turn a client challenge into a", "将客户挑战转化为"),
-  heroB: l("demo-ready AI solution.", "可演示的AI解决方案。"),
-  heroText: l("Five specialized agents transform public evidence, business questions and meeting recordings into a value case, prototype, architecture and 90-day plan—while people stay in the lead.", "五个专业智能体将公开证据、业务问题及会议录音转化为价值案例、原型、架构和90天计划，同时确保人始终掌握最终决策权。"),
+  heroTag: l("AI REINVENTION COMMAND CENTER", "AI重塑决策指挥中心"),
+  heroA: l("Turn scattered signals into a", "将分散信号转化为"),
+  heroB: l("boardroom-ready AI bet.", "管理层可决策的AI投资。"),
+  heroText: l("An AI value twin challenges the problem, orchestrates specialist agents, simulates the economics and produces one evidence-backed decision—before any confidential data is needed.", "AI价值分身主动质疑问题、编排专业智能体、模拟业务价值，并在无需机密数据的前提下形成一项有证据支持的管理决策。"),
   trust1: l("Public + synthetic data", "公开＋合成数据"), trust2: l("Human approval gates", "人工审批控制"), trust3: l("Evidence-level traceability", "证据级可追溯性"),
   north: l("North Star", "北极星指标"), northValue: l("Client-validated AI value proofs", "客户认可的AI价值验证"), northText: l("Created per month, not prompts generated.", "衡量每月形成的价值验证，而不是生成的提示词数量。"),
   cycle: l("target cycle", "目标周期"), specialist: l("specialist agents", "专业智能体"), gates: l("human gates", "人工审批点"),
-  live: l("LIVE WORKFLOW", "实时工作流"), launch: l("Launch the value factory", "启动客户价值工厂"),
+  live: l("LIVE AI WORKSPACE", "实时AI工作台"), launch: l("Frame the opportunity with AI", "让AI重构业务机会"),
   businessInput: l("Business challenge", "业务问题"), mediaInput: l("Audio / screen recording", "音频／录屏"),
   clientChallenge: l("CLIENT CHALLENGE", "客户挑战"), question: l("What outcome does the client need?", "客户需要实现什么业务成果？"),
   noData: l("No confidential or personal data", "不得包含机密或个人数据"), characters: l("characters", "字符"),
+  aiUnderstanding: l("AI understanding", "AI实时理解"), contextScore: l("Context quality", "上下文质量"), detected: l("Detected signals", "已识别信号"), nextBest: l("Next-best question", "下一最佳追问"),
+  enrichKpi: l("+ KPI baseline", "+ KPI基线"), enrichOwner: l("+ Decision owner", "+ 决策负责人"), enrichControl: l("+ Control boundary", "+ 控制边界"),
+  enrichmentKpi: l("Success must be measured against an agreed KPI baseline.", "成功必须以双方确认的KPI基线衡量。"), enrichmentOwner: l("A named business owner must approve material actions.", "重要行动必须由明确的业务负责人审批。"), enrichmentControl: l("The first proof must use public or synthetic data only.", "首次验证必须仅使用公开或合成数据。"),
   uploadTitle: l("Drop or choose an audio / video file", "拖入或选择音频／视频文件"), uploadTypes: l("MP3, WAV, M4A, MP4, MOV or WEBM · processed locally in this prototype", "支持MP3、WAV、M4A、MP4、MOV或WEBM · 本原型仅在本地处理"),
   chooseFile: l("Choose file", "选择文件"), sample: l("Use synthetic sample recording", "使用合成示例录音"), sampleName: l("Retail_margin_workshop_sample.mp4", "零售利润工作坊_示例录屏.mp4"),
   mediaNotice: l("Demo mode: file metadata stays in your browser. Production transcription requires an approved speech service; GitHub Copilot analyzes the resulting transcript.", "演示模式：文件元数据仅保留在浏览器中。生产环境转写需接入公司批准的语音服务，再由GitHub Copilot分析转写文本。"),
   generate: l("Generate proof of value", "生成价值验证"), analyze: l("Analyze recording", "分析录音／录屏"), orchestrating: l("Orchestrating agents", "正在编排智能体"), runAgain: l("Run again", "重新运行"),
   orchestration: l("AGENT ORCHESTRATION", "智能体编排"), ready: l("Ready", "就绪"), progress: l("In progress", "处理中"), complete: l("Complete", "完成"),
+  reasoningLive: l("LIVE REASONING", "实时推理轨迹"), waitingSignal: l("Waiting for a business signal. The AI will show what it understood, challenged and produced.", "等待业务信号。AI将在这里展示它理解了什么、质疑了什么、形成了什么。"), converged: l("Five agents converged on one fundable 30-day bet with explicit stop criteria.", "五个智能体已收敛为一个可投资的30天方案，并明确停止条件。"),
   queued: l("Queued", "等待中"), working: l("Working", "处理中"), verified: l("Verified", "已验证"),
   problemGate: l("Problem", "问题"), valueGate: l("Value", "价值"), releaseGate: l("Release", "发布"), humanGate: l("Human gate", "人工审批"),
   generated: l("VALUE PROOF GENERATED", "价值验证已生成"), generatedMedia: l("RECORDING ANALYSIS + VALUE PROOF GENERATED", "录音分析及价值验证已生成"),
   decisionReady: l("A decision-ready opportunity pack built from governed evidence and explicit assumptions.", "基于受治理证据和明确假设生成的决策级机会方案包。"), checks: l("control checks passed", "项控制检查通过"),
+  executiveDecision: l("AI EXECUTIVE DECISION", "AI高管决策简报"), recommendedBet: l("Recommended bet", "建议投资方向"), whyNowLabel: l("Why now", "为什么是现在"), approveLabel: l("Decision required", "需要批准的事项"), killLabel: l("Stop / scale rule", "停止／扩展规则"), sponsorLabel: l("Executive sponsor", "高管发起人"),
+  readiness: l("Decision readiness", "决策就绪度"), firstValue: l("Time to first value", "首次价值时间"), proofCost: l("Proof investment", "验证投资"),
+  copyBrief: l("Copy executive brief", "复制高管简报"), copied: l("Brief copied", "简报已复制"), downloadPack: l("Download decision pack", "下载决策包"),
+  valueTwin: l("Ask the AI Value Twin", "向AI价值分身追问"), valueTwinSub: l("Challenge the proposal from the CFO, COO, CIO or Risk perspective before the meeting.", "在会议前，从CFO、COO、CIO或风险管理视角质疑方案。"), twinPrompt: l("Executive challenge", "管理层追问"), twinAnswer: l("Value Twin response", "价值分身回答"),
+  redTeamTitle: l("AI red-team challenge", "AI红队挑战"), mitigation: l("Evidence required to proceed", "继续推进所需证据"),
   recordingInsights: l("Recording intelligence", "录音／录屏智能分析"), recordingSub: l("Convert conversations into decisions, actions, risks and evidence.", "将对话转化为决策、行动、风险和证据。"),
   summary: l("Executive summary", "管理层摘要"), summaryText: l("The client needs a fast, evidence-backed path from margin pressure to a measurable AI proof of value.", "客户需要一条从利润压力快速走向可衡量AI价值验证的证据化路径。"),
   decisions: l("Decisions captured", "已识别决策"), decisionsText: l("Prioritize one category and two markets; use synthetic data for the first demonstration.", "优先选择一个品类和两个市场，首次演示使用合成数据。"),
@@ -122,9 +182,10 @@ const copy = {
   connectorPending: l("Prototype interpretation layer · approved transcription connector pending", "原型分析层 · 待接入公司批准的转写服务"),
   signalBrief: l("Client signal brief", "客户信号摘要"), signalSub: l("Facts, judgments and assumptions remain visibly separated.", "明确区分事实、初步判断和待验证假设。"), evidence: l("Evidence", "证据"),
   valuePools: l("Prioritized value pools", "优先价值池"), valueSub: l("Value ranges are hypotheses to validate, not guaranteed outcomes.", "价值区间是需要验证的假设，并非承诺结果。"), confidence: l("confidence", "置信度"),
-  valueCase: l("Transparent value case", "透明的价值测算"), valueCaseSub: l("Every number is editable and tied to a visible assumption.", "每个数字均可调整，并对应明确假设。"),
+  valueCase: l("AI value scenario lab", "AI价值情景实验室"), valueCaseSub: l("Stress-test adoption and data readiness—not just a headline ROI.", "不仅看表面ROI，还要压力测试采纳率和数据就绪度。"),
   revenue: l("Annual revenue base", "年度收入基数"), leakage: l("Addressable leakage", "可改善损失"), capture: l("Year-one capture", "首年价值捕获"), programCost: l("Program cost", "项目成本"),
   annualValue: l("Illustrative annual value", "示例年度价值"), illustrativeRoi: l("illustrative year-one ROI", "示例首年ROI"), formula: l("Formula: revenue × addressable leakage × capture rate. Excludes benefits not yet evidenced.", "公式：收入×可改善损失×价值捕获率。未计入尚无证据支持的收益。"),
+  adoption: l("Expected adoption", "预期业务采纳率"), dataReadiness: l("Data readiness", "数据就绪度"), grossPotential: l("Gross potential", "理论价值潜力"), realizedValue: l("Risk-adjusted value", "风险调整后价值"),
   governedAction: l("From signal to governed action", "从信号到受治理行动"), architectureSub: l("The data architecture is the trust layer—not the headline.", "数据架构是信任基础，而不是方案标题。"),
   input: l("INPUT", "输入"), publicEvidence: l("Public evidence", "公开证据"), syntheticData: l("Synthetic operating data", "合成运营数据"), trust: l("TRUST", "信任"), evidenceGraph: l("Value Evidence Graph", "价值证据图谱"), evidenceGraphSub: l("Sources · KPIs · assumptions · lineage", "来源 · KPI · 假设 · 血缘"), intelligence: l("INTELLIGENCE", "智能"), agentOrchestrator: l("Agent orchestrator", "智能体编排器"), orchestratorSub: l("Signal · value · architecture · prototype · risk", "信号 · 价值 · 架构 · 原型 · 风险"), outcome: l("OUTCOME", "输出"), pack: l("Value proof pack", "价值验证包"), packSub: l("Demo · ROI · blueprint · roadmap", "演示 · ROI · 蓝图 · 路线图"),
   controls: [l("Source provenance", "来源追溯"), l("Metric contracts", "指标契约"), l("Human approvals", "人工审批"), l("Agent audit log", "智能体审计日志"), l("Responsible AI", "负责任AI")],
@@ -134,11 +195,11 @@ const copy = {
 };
 
 const agents = [
-  { code: "01", name: l("Signal Agent", "信号智能体"), output: l("Evidence-backed client signals", "提取有证据支持的客户信号") },
-  { code: "02", name: l("Value Agent", "价值智能体"), output: l("Prioritized value pools & KPIs", "识别价值池并定义KPI") },
-  { code: "03", name: l("Architecture Agent", "架构智能体"), output: l("Data, AI & control blueprint", "生成数据、AI及控制蓝图") },
-  { code: "04", name: l("Prototype Agent", "原型智能体"), output: l("Demo-ready workflow", "构建可演示工作流") },
-  { code: "05", name: l("Risk Agent", "风险智能体"), output: l("Traceability & safety checks", "执行可追溯与安全检查") },
+  { code: "01", name: l("Signal Agent", "信号智能体"), output: l("Evidence-backed client signals", "提取有证据支持的客户信号"), thinking: l("Separating observed facts, management judgments and untested assumptions.", "正在区分已确认事实、管理判断和待验证假设。") },
+  { code: "02", name: l("Value Agent", "价值智能体"), output: l("Prioritized value pools & KPIs", "识别价值池并定义KPI"), thinking: l("Testing value pools against CFO metrics and counterfactual baselines.", "正在使用CFO指标与反事实基线检验价值池。") },
+  { code: "03", name: l("Architecture Agent", "架构智能体"), output: l("Data, AI & control blueprint", "生成数据、AI及控制蓝图"), thinking: l("Designing the minimum trusted data products, lineage and approval boundaries.", "正在设计最小可信数据产品、血缘和审批边界。") },
+  { code: "04", name: l("Prototype Agent", "原型智能体"), output: l("Demo-ready workflow", "构建可演示工作流"), thinking: l("Converting the highest-value decision into a 30-day human-led proof.", "正在将最高价值决策转化为30天人工主导验证。") },
+  { code: "05", name: l("Risk Agent", "风险智能体"), output: l("Traceability & safety checks", "执行可追溯与安全检查"), thinking: l("Red-teaming the business case and defining explicit stop / scale rules.", "正在对商业案例进行红队检验并定义停止／扩展规则。") },
 ];
 
 export default function Home() {
@@ -155,11 +216,18 @@ export default function Home() {
   const [leakage, setLeakage] = useState(1.2);
   const [capture, setCapture] = useState(12);
   const [cost, setCost] = useState(0.9);
+  const [adoption, setAdoption] = useState(65);
+  const [dataReadiness, setDataReadiness] = useState(70);
+  const [selectedTwinQuestion, setSelectedTwinQuestion] = useState(0);
+  const [copied, setCopied] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
   const scenario = scenarios[scenarioKey];
 
-  const annualValue = useMemo(() => revenue * (leakage / 100) * (capture / 100), [revenue, leakage, capture]);
+  const grossPotential = useMemo(() => revenue * (leakage / 100) * (capture / 100), [revenue, leakage, capture]);
+  const annualValue = useMemo(() => grossPotential * (adoption / 100) * (0.55 + dataReadiness / 100 * 0.45), [grossPotential, adoption, dataReadiness]);
   const roi = useMemo(() => (cost > 0 ? Math.round(((annualValue - cost) / cost) * 100) : 0), [annualValue, cost]);
+  const contextScore = useMemo(() => Math.min(96, 46 + Math.round(prompt.trim().length / 8) + (/[0-9%$]/.test(prompt) ? 8 : 0)), [prompt]);
+  const decisionReadiness = useMemo(() => Math.min(94, Math.round(48 + contextScore * 0.18 + adoption * 0.13 + dataReadiness * 0.18)), [contextScore, adoption, dataReadiness]);
   const progress = runState === "done" ? 100 : activeAgent < 0 ? 6 : Math.min(94, (activeAgent + 1) * 19);
   const canRun = inputMode === "challenge" ? Boolean(prompt.trim()) : Boolean(file || sampleRecording);
 
@@ -172,6 +240,7 @@ export default function Home() {
   function chooseScenario(key: ScenarioKey) {
     setScenarioKey(key);
     setPrompt(tx(scenarios[key].prompt, lang));
+    setSelectedTwinQuestion(0);
     resetRun();
   }
 
@@ -207,8 +276,49 @@ export default function Home() {
     }, agents.length * 650 + 250);
   }
 
+  function enrichPrompt(text: Localized) {
+    const addition = tx(text, lang);
+    if (!prompt.includes(addition)) setPrompt((current) => `${current.trim()} ${addition}`.trim());
+  }
+
+  async function copyExecutiveBrief() {
+    const brief = [
+      `${tx(copy.recommendedBet, lang)}: ${tx(scenario.executiveBet, lang)}`,
+      `${tx(copy.whyNowLabel, lang)}: ${tx(scenario.whyNow, lang)}`,
+      `${tx(copy.approveLabel, lang)}: ${tx(scenario.approvalAsk, lang)}`,
+      `${tx(copy.killLabel, lang)}: ${tx(scenario.killCriteria, lang)}`,
+      `${tx(copy.sponsorLabel, lang)}: ${tx(scenario.sponsor, lang)}`,
+    ].join("\n");
+    await navigator.clipboard.writeText(brief);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  }
+
+  function downloadDecisionPack() {
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      scenario: tx(scenario.label, lang),
+      recommendation: tx(scenario.executiveBet, lang),
+      whyNow: tx(scenario.whyNow, lang),
+      approvalRequired: tx(scenario.approvalAsk, lang),
+      stopScaleRule: tx(scenario.killCriteria, lang),
+      executiveSponsor: tx(scenario.sponsor, lang),
+      decisionReadiness,
+      economics: { grossPotentialUSDm: Number(grossPotential.toFixed(2)), riskAdjustedValueUSDm: Number(annualValue.toFixed(2)), yearOneROI: roi, adoption, dataReadiness },
+      evidence: scenario.signals.map((signal) => ({ signal: tx(signal.title, lang), source: tx(signal.source, lang) })),
+      note: tx(copy.disclaimer, lang),
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `reinvent-to-win-${scenarioKey}-decision-pack.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   const runLabel = runState === "running" ? tx(copy.orchestrating, lang) : runState === "done" ? tx(copy.runAgain, lang) : inputMode === "media" ? tx(copy.analyze, lang) : tx(copy.generate, lang);
   const mediaName = file?.name || tx(copy.sampleName, lang);
+  const reasoningText = runState === "idle" ? tx(copy.waitingSignal, lang) : runState === "done" ? tx(copy.converged, lang) : tx(agents[Math.max(activeAgent, 0)].thinking, lang);
 
   return (
     <main>
@@ -232,12 +342,18 @@ export default function Home() {
           <div className="challenge-panel">
             <div className="panel-label"><span>{tx(copy.clientChallenge, lang)}</span><b>{tx(scenario.eyebrow, lang)}</b></div>
             <div className="input-mode-tabs" role="group" aria-label="Input type"><button className={inputMode === "challenge" ? "active" : ""} onClick={() => switchInput("challenge")}>{tx(copy.businessInput, lang)}</button><button className={inputMode === "media" ? "active" : ""} onClick={() => switchInput("media")}>{tx(copy.mediaInput, lang)}</button></div>
-            {inputMode === "challenge" ? <><label htmlFor="challenge">{tx(copy.question, lang)}</label><textarea id="challenge" value={prompt} onChange={(event) => setPrompt(event.target.value)} rows={8}/><div className="input-meta"><span>{tx(copy.noData, lang)}</span><span>{prompt.length} {tx(copy.characters, lang)}</span></div></> : <div className="media-input"><label className={`upload-zone ${file || sampleRecording ? "has-file" : ""}`}><input type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.mov,.webm" onChange={(e) => handleFile(e.target.files?.[0])}/><span className="upload-icon">↥</span><strong>{file ? file.name : sampleRecording ? tx(copy.sampleName, lang) : tx(copy.uploadTitle, lang)}</strong><small>{file ? `${(file.size / 1024 / 1024).toFixed(1)} MB · ${file.type}` : tx(copy.uploadTypes, lang)}</small><b>{tx(copy.chooseFile, lang)}</b></label><button className="sample-button" onClick={() => { setSampleRecording(true); setFile(null); resetRun(); }}>{tx(copy.sample, lang)}</button><p className="media-notice">{tx(copy.mediaNotice, lang)}</p></div>}
+            {inputMode === "challenge" ? <><label htmlFor="challenge">{tx(copy.question, lang)}</label><textarea id="challenge" value={prompt} onChange={(event) => setPrompt(event.target.value)} rows={7}/><div className="input-meta"><span>{tx(copy.noData, lang)}</span><span>{prompt.length} {tx(copy.characters, lang)}</span></div><div className="enrichment-row"><button onClick={() => enrichPrompt(copy.enrichmentKpi)}>{tx(copy.enrichKpi, lang)}</button><button onClick={() => enrichPrompt(copy.enrichmentOwner)}>{tx(copy.enrichOwner, lang)}</button><button onClick={() => enrichPrompt(copy.enrichmentControl)}>{tx(copy.enrichControl, lang)}</button></div></> : <div className="media-input"><label className={`upload-zone ${file || sampleRecording ? "has-file" : ""}`}><input type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.mov,.webm" onChange={(e) => handleFile(e.target.files?.[0])}/><span className="upload-icon">↥</span><strong>{file ? file.name : sampleRecording ? tx(copy.sampleName, lang) : tx(copy.uploadTitle, lang)}</strong><small>{file ? `${(file.size / 1024 / 1024).toFixed(1)} MB · ${file.type}` : tx(copy.uploadTypes, lang)}</small><b>{tx(copy.chooseFile, lang)}</b></label><button className="sample-button" onClick={() => { setSampleRecording(true); setFile(null); resetRun(); }}>{tx(copy.sample, lang)}</button><p className="media-notice">{tx(copy.mediaNotice, lang)}</p></div>}
+            <div className="ai-context-lens">
+              <div className="ai-lens-head"><span><i /> {tx(copy.aiUnderstanding, lang)}</span><b>{contextScore}% {tx(copy.contextScore, lang)}</b></div>
+              <div className="detected-tags"><small>{tx(copy.detected, lang)}</small>{scenario.aiTags.map((tag, index) => <span key={index}>{tx(tag, lang)}</span>)}</div>
+              <div className="next-question"><small>{tx(copy.nextBest, lang)}</small><p>{tx(scenario.nextQuestion, lang)}</p></div>
+            </div>
             <button className="run-button" onClick={runFactory} disabled={runState === "running" || !canRun}><span>{runLabel}</span><b>{runState === "running" ? `${progress}%` : "→"}</b></button>
           </div>
           <div className="orchestration-panel">
             <div className="orchestration-head"><span>{tx(copy.orchestration, lang)}</span><small>{runState === "idle" ? tx(copy.ready, lang) : runState === "running" ? tx(copy.progress, lang) : tx(copy.complete, lang)}</small></div><div className="progress-track"><span style={{ width: `${progress}%` }}/></div>
             <div className="agent-list">{agents.map((agent, index) => { const isDone = runState === "done" || index < activeAgent; const isActive = runState === "running" && index === activeAgent; return <div className={`agent-row ${isDone ? "done" : ""} ${isActive ? "active" : ""}`} key={agent.code}><span className="agent-code">{isDone ? "✓" : agent.code}</span><span><strong>{tx(agent.name, lang)}</strong><small>{tx(agent.output, lang)}</small></span><i>{isActive ? tx(copy.working, lang) : isDone ? tx(copy.verified, lang) : tx(copy.queued, lang)}</i></div>; })}</div>
+            <div className={`reasoning-console ${runState === "running" ? "thinking" : ""}`}><div><span className="reasoning-pulse" /><b>{tx(copy.reasoningLive, lang)}</b></div><p>{reasoningText}</p></div>
             <div className="approval-gates"><span>{tx(copy.humanGate, lang)} 1<b>{tx(copy.problemGate, lang)}</b></span><span>{tx(copy.humanGate, lang)} 2<b>{tx(copy.valueGate, lang)}</b></span><span>{tx(copy.humanGate, lang)} 3<b>{tx(copy.releaseGate, lang)}</b></span></div>
           </div>
         </div>
@@ -246,11 +362,38 @@ export default function Home() {
       <div ref={resultsRef} className={`results ${showResults ? "visible" : ""}`} aria-live="polite">{showResults && <>
         <section className="results-hero"><div><span className="section-kicker">{tx(inputMode === "media" ? copy.generatedMedia : copy.generated, lang)}</span><h2>{tx(scenario.label, lang)}: {tx(scenario.eyebrow, lang)}</h2><p>{tx(copy.decisionReady, lang)}</p></div><div className="result-stamp"><span>5/5</span> {tx(copy.checks, lang)}</div></section>
 
+        <section className="content-section executive-section">
+          <div className="executive-command">
+            <div className="executive-top"><div><span className="section-kicker">{tx(copy.executiveDecision, lang)}</span><small>AI VALUE TWIN · 48H</small></div><div className="brief-actions"><button onClick={copyExecutiveBrief}>{copied ? tx(copy.copied, lang) : tx(copy.copyBrief, lang)}</button><button className="primary" onClick={downloadDecisionPack}>{tx(copy.downloadPack, lang)} ↓</button></div></div>
+            <div className="executive-bet"><span>{tx(copy.recommendedBet, lang)}</span><h3>{tx(scenario.executiveBet, lang)}</h3></div>
+            <div className="decision-metrics"><div><strong>{decisionReadiness}%</strong><small>{tx(copy.readiness, lang)}</small></div><div><strong>30 {lang === "zh" ? "天" : "days"}</strong><small>{tx(copy.firstValue, lang)}</small></div><div><strong>$120K</strong><small>{tx(copy.proofCost, lang)}</small></div><div><strong>{tx(scenario.sponsor, lang)}</strong><small>{tx(copy.sponsorLabel, lang)}</small></div></div>
+            <div className="executive-grid"><article><span>01 · {tx(copy.whyNowLabel, lang)}</span><p>{tx(scenario.whyNow, lang)}</p></article><article><span>02 · {tx(copy.approveLabel, lang)}</span><p>{tx(scenario.approvalAsk, lang)}</p></article><article className="kill-card"><span>03 · {tx(copy.killLabel, lang)}</span><p>{tx(scenario.killCriteria, lang)}</p></article></div>
+          </div>
+        </section>
+
+        <section className="content-section twin-section">
+          <div className="section-title"><div><span>AI</span><h3>{tx(copy.valueTwin, lang)}</h3></div><p>{tx(copy.valueTwinSub, lang)}</p></div>
+          <div className="twin-workspace">
+            <div className="twin-questions">{scenario.twin.map((item, index) => <button key={index} className={selectedTwinQuestion === index ? "active" : ""} onClick={() => setSelectedTwinQuestion(index)}><span>0{index + 1}</span>{tx(item.question, lang)}</button>)}</div>
+            <div className="twin-response"><div className="twin-avatar">AI</div><div><small>{tx(copy.twinPrompt, lang)}</small><h4>{tx(scenario.twin[selectedTwinQuestion].question, lang)}</h4><span>{tx(copy.twinAnswer, lang)}</span><p>{tx(scenario.twin[selectedTwinQuestion].answer, lang)}</p></div></div>
+            <div className="red-team"><span>{tx(copy.redTeamTitle, lang)}</span><h4>{tx(scenario.redTeam.challenge, lang)}</h4><small>{tx(copy.mitigation, lang)}</small><p>{tx(scenario.redTeam.response, lang)}</p></div>
+          </div>
+        </section>
+
         {inputMode === "media" && <section className="content-section media-results"><div className="section-title"><div><span>00</span><h3>{tx(copy.recordingInsights, lang)}</h3></div><p>{tx(copy.recordingSub, lang)}</p></div><div className="media-file-summary"><span>▶</span><div><strong>{mediaName}</strong><small>{tx(copy.connectorPending, lang)}</small></div></div><div className="media-insight-grid"><article><span>01</span><h4>{tx(copy.summary, lang)}</h4><p>{tx(copy.summaryText, lang)}</p></article><article><span>02</span><h4>{tx(copy.decisions, lang)}</h4><p>{tx(copy.decisionsText, lang)}</p></article><article><span>03</span><h4>{tx(copy.actions, lang)}</h4><p>{tx(copy.actionsText, lang)}</p></article><article><span>04</span><h4>{tx(copy.risks, lang)}</h4><p>{tx(copy.risksText, lang)}</p></article></div></section>}
 
         <section className="content-section"><div className="section-title"><div><span>01</span><h3>{tx(copy.signalBrief, lang)}</h3></div><p>{tx(copy.signalSub, lang)}</p></div><div className="signal-grid">{scenario.signals.map((signal, index) => <article className="signal-card" key={index}><span className="signal-index">0{index + 1}</span><h4>{tx(signal.title, lang)}</h4><p>{tx(signal.detail, lang)}</p><small><b>{tx(copy.evidence, lang)}</b>{tx(signal.source, lang)}</small></article>)}</div></section>
         <section className="content-section dark-section"><div className="section-title light"><div><span>02</span><h3>{tx(copy.valuePools, lang)}</h3></div><p>{tx(copy.valueSub, lang)}</p></div><div className="opportunity-list">{scenario.opportunities.map((item, index) => <article key={index}><span className="rank">{index + 1}</span><div><h4>{tx(item.title, lang)}</h4><p>{tx(item.detail, lang)}</p></div><strong>{item.value}</strong><small>{tx(item.confidence, lang)} {tx(copy.confidence, lang)}</small></article>)}</div></section>
-        <section className="content-section roi-section"><div className="section-title"><div><span>03</span><h3>{tx(copy.valueCase, lang)}</h3></div><p>{tx(copy.valueCaseSub, lang)}</p></div><div className="roi-grid"><div className="assumption-form"><label>{tx(copy.revenue, lang)}<span>USD millions</span><input type="number" value={revenue} min="1" onChange={(e) => setRevenue(Number(e.target.value))}/></label><label>{tx(copy.leakage, lang)}<span>% of revenue</span><input type="number" value={leakage} min="0" step="0.1" onChange={(e) => setLeakage(Number(e.target.value))}/></label><label>{tx(copy.capture, lang)}<span>% of leakage</span><input type="number" value={capture} min="0" max="100" onChange={(e) => setCapture(Number(e.target.value))}/></label><label>{tx(copy.programCost, lang)}<span>USD millions</span><input type="number" value={cost} min="0.1" step="0.1" onChange={(e) => setCost(Number(e.target.value))}/></label></div><div className="roi-output"><span>{tx(copy.annualValue, lang)}</span><strong>${annualValue.toFixed(1)}M</strong><div><b>{roi}%</b><small>{tx(copy.illustrativeRoi, lang)}</small></div><p>{tx(copy.formula, lang)}</p></div></div></section>
+        <section className="content-section roi-section">
+          <div className="section-title"><div><span>03</span><h3>{tx(copy.valueCase, lang)}</h3></div><p>{tx(copy.valueCaseSub, lang)}</p></div>
+          <div className="roi-grid">
+            <div className="scenario-controls">
+              <div className="assumption-form"><label>{tx(copy.revenue, lang)}<span>USD millions</span><input type="number" value={revenue} min="1" onChange={(e) => setRevenue(Number(e.target.value))}/></label><label>{tx(copy.leakage, lang)}<span>% of revenue</span><input type="number" value={leakage} min="0" step="0.1" onChange={(e) => setLeakage(Number(e.target.value))}/></label><label>{tx(copy.capture, lang)}<span>% of leakage</span><input type="number" value={capture} min="0" max="100" onChange={(e) => setCapture(Number(e.target.value))}/></label><label>{tx(copy.programCost, lang)}<span>USD millions</span><input type="number" value={cost} min="0.1" step="0.1" onChange={(e) => setCost(Number(e.target.value))}/></label></div>
+              <div className="ai-sliders"><label><span>{tx(copy.adoption, lang)}</span><b>{adoption}%</b><input aria-label={tx(copy.adoption, lang)} type="range" min="20" max="100" value={adoption} onChange={(e) => setAdoption(Number(e.target.value))}/></label><label><span>{tx(copy.dataReadiness, lang)}</span><b>{dataReadiness}%</b><input aria-label={tx(copy.dataReadiness, lang)} type="range" min="20" max="100" value={dataReadiness} onChange={(e) => setDataReadiness(Number(e.target.value))}/></label></div>
+            </div>
+            <div className="roi-output"><span>{tx(copy.realizedValue, lang)}</span><strong>${annualValue.toFixed(1)}M</strong><div className="value-comparison"><span><b>${grossPotential.toFixed(1)}M</b><small>{tx(copy.grossPotential, lang)}</small></span><span><b>{roi}%</b><small>{tx(copy.illustrativeRoi, lang)}</small></span></div><p>{tx(copy.formula, lang)} · {tx(copy.adoption, lang)} × {tx(copy.dataReadiness, lang)}.</p></div>
+          </div>
+        </section>
         <section className="content-section" id="architecture"><div className="section-title"><div><span>04</span><h3>{tx(copy.governedAction, lang)}</h3></div><p>{tx(copy.architectureSub, lang)}</p></div><div className="architecture-flow"><div><span>{tx(copy.input, lang)}</span><b>{tx(copy.publicEvidence, lang)}</b><small>{tx(copy.syntheticData, lang)}</small></div><i>→</i><div className="accent-box"><span>{tx(copy.trust, lang)}</span><b>{tx(copy.evidenceGraph, lang)}</b><small>{tx(copy.evidenceGraphSub, lang)}</small></div><i>→</i><div><span>{tx(copy.intelligence, lang)}</span><b>{tx(copy.agentOrchestrator, lang)}</b><small>{tx(copy.orchestratorSub, lang)}</small></div><i>→</i><div><span>{tx(copy.outcome, lang)}</span><b>{tx(copy.pack, lang)}</b><small>{tx(copy.packSub, lang)}</small></div></div><div className="control-strip">{copy.controls.map((item, index) => <span key={index}><b>0{index + 1}</b>{tx(item, lang)}</span>)}</div></section>
         <section className="content-section roadmap-section"><div className="section-title"><div><span>05</span><h3>{tx(copy.path90, lang)}</h3></div><p>{tx(copy.pathSub, lang)}</p></div><div className="roadmap-grid">{scenario.roadmap.map((item, index) => <article key={index}><span>{tx(item.phase, lang)}</span><h4>{tx(item.title, lang)}</h4><p>{tx(item.detail, lang)}</p></article>)}</div></section>
         <section className="closing-banner"><div><span>{tx(copy.theme, lang)}</span><h2>{tx(copy.closing, lang)}</h2></div><button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{tx(copy.another, lang)}</button></section>
